@@ -22,24 +22,43 @@
     <title>RK - Single Post</title>
     <link href="css/main2.css" rel="stylesheet">
   </head>
-  <script>
+ <script>
 (function () {
-  var b = document.createElement('button');
-  b.type = 'button';
-  b.textContent = '⛶ Full screen';
-  b.setAttribute('aria-label', 'Xem toàn màn hình');
-  b.style.cssText = [
-    'position:fixed', 'right:16px', 'bottom:16px', 'z-index:99999',
-    'padding:10px 16px', 'border:0', 'border-radius:100px',
-    'background:#111', 'color:#fff', 'cursor:pointer',
-    'font:600 13px/1 system-ui,sans-serif', 'box-shadow:0 4px 14px rgba(0,0,0,.25)'
-  ].join(';');
-  b.addEventListener('click', function () {
-    var el = document.documentElement;
-    var fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
-    if (fn) fn.call(el);
-  });
-  document.body.appendChild(b);
+  function init() {
+    if (window.self === window.top) return; // mở trực tiếp thì không hiện nút
+
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = '⛶ Full screen';
+    b.setAttribute('aria-label', 'Xem toàn màn hình');
+    b.style.cssText = [
+      'position:fixed', 'right:16px', 'bottom:16px', 'z-index:99999',
+      'padding:10px 16px', 'border:0', 'border-radius:100px',
+      'background:#111', 'color:#fff', 'cursor:pointer',
+      'font:600 13px/1 system-ui,sans-serif',
+      'box-shadow:0 4px 14px rgba(0,0,0,.25)'
+    ].join(';');
+
+    b.addEventListener('click', function () {
+      var el = document.documentElement;
+      var fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      var open = function () { window.open(location.href, '_blank'); };
+
+      if (!fn) { open(); return; }          // iOS Safari: không hỗ trợ → mở tab mới
+      try {
+        var p = fn.call(el);
+        if (p && p.catch) p.catch(open);     // bị chặn → mở tab mới
+      } catch (e) { open(); }
+    });
+
+    document.body.appendChild(b);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
 </script>
   <body>
