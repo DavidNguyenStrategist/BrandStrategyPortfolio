@@ -22,6 +22,26 @@
     <title>BT - Wolfoo Vindrink</title>
     <link href="css/main2.css" rel="stylesheet">
   </head>
+  <script>
+(function () {
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = '⛶ Full screen';
+  b.setAttribute('aria-label', 'Xem toàn màn hình');
+  b.style.cssText = [
+    'position:fixed', 'right:16px', 'bottom:16px', 'z-index:99999',
+    'padding:10px 16px', 'border:0', 'border-radius:100px',
+    'background:#111', 'color:#fff', 'cursor:pointer',
+    'font:600 13px/1 system-ui,sans-serif', 'box-shadow:0 4px 14px rgba(0,0,0,.25)'
+  ].join(';');
+  b.addEventListener('click', function () {
+    var el = document.documentElement;
+    var fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (fn) fn.call(el);
+  });
+  document.body.appendChild(b);
+})();
+</script>
   <body>
     <header class="header">
       <div class="header__wrapper">
